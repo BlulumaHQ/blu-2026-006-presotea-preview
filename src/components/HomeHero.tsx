@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { HeroStage, type HeroSlide } from "@/components/hero-stage";
-import heroBg from "@/assets/hero-bg.jpg";
+import drinksPhoto from "@/assets/presotea-milk-tea-matcha-fruit-tea.webp";
+import cupPhoto from "@/assets/presotea-classic-milk-tea-in-store.webp";
 import counterImg from "@/assets/presotea-franchise.jpg";
 import storeImg from "@/assets/presotea-store.jpg";
 
@@ -60,7 +61,7 @@ const SLIDES: HeroSlide[] = [
     ),
   },
   {
-    kind: "photo", src: heroBg, alt: "Milk teas, matcha and fruit teas with loose Taiwan tea leaves on a wooden table", reveal: "shutters", textFx: "lines",
+    kind: "photo", src: drinksPhoto, alt: "Matcha milk tea, classic milk tea and fruit tea on a tea shop counter", reveal: "shutters", textFx: "lines",
     content: (
       <Statement
         eyebrow="01 · The menu"
@@ -73,10 +74,22 @@ const SLIDES: HeroSlide[] = [
     ),
   },
   {
+    kind: "photo", src: cupPhoto, alt: "Classic milk tea with pearls held up in a Presotea store", reveal: "zoom", textFx: "chars",
+    content: (
+      <Statement
+        eyebrow="02 · Your cup"
+        big={<>Brewed to order.</>}
+        line="Classic milk tea, the way Taiwan drinks it."
+        body="Black tea pressure-brewed the moment you order, with milk and chewy tapioca pearls."
+        primary={{ label: "See the drinks", to: "/menu" }}
+      />
+    ),
+  },
+  {
     kind: "photo", src: counterImg, alt: "Presotea team at the Teapresso brewing counter", reveal: "circle", textFx: "words",
     content: (
       <Statement
-        eyebrow="02 · The method"
+        eyebrow="03 · The method"
         big={<>Teapresso.</>}
         line="Pressure-brewed like espresso."
         body="Patented machine extraction replaces the big kettle, from a five-generation Taiwan tea family."
@@ -88,7 +101,7 @@ const SLIDES: HeroSlide[] = [
     kind: "photo", src: storeImg, alt: "Presotea store counter and seating", reveal: "diagonal", textFx: "blur",
     content: (
       <Statement
-        eyebrow="03 · Visit or franchise"
+        eyebrow="04 · Visit or franchise"
         big={<>250+ stores.</>}
         line="One is closer than you think."
         body="Find your nearest Presotea, or bring fresh-brewed tea to your own neighbourhood as a franchise partner."
