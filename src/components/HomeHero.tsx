@@ -6,9 +6,10 @@ import heroBg from "@/assets/hero-bg.jpg";
 import counterImg from "@/assets/presotea-franchise.jpg";
 import storeImg from "@/assets/presotea-store.jpg";
 
-// H03 Kinetic Statement. Header is fixed (72px mobile / 80px desktop), so the hero sits below it.
+// H03 Kinetic Statement. Header is solid and fixed (72px mobile / 80px desktop), so the hero sits below it.
+// Phone max(440, min(560, 100svh-72-120)) · tablet portrait min(70svh, 640) · laptop/desktop min(80svh, 750, 100svh-80-64), never below 460.
 const HERO_H =
-  "h-[max(460px,min(560px,calc(100svh-192px)))] md:h-[min(70svh,640px)] lg:h-[max(480px,min(80svh,750px,calc(100svh-150px)))]";
+  "h-[max(440px,min(560px,calc(100svh-192px)))] md:h-[min(70svh,640px)] lg:h-[max(460px,min(80svh,750px,calc(100svh-144px)))]";
 
 const GOLD = "#D9B755";
 
@@ -18,13 +19,13 @@ function Statement({ eyebrow, big, line, body, main = false, primary, secondary 
 }) {
   const H = main ? "h1" : "h2";
   return (
-    <div className="container mx-auto flex h-full flex-col justify-center gap-4 pb-10 md:gap-5">
+    <div className="container mx-auto flex h-full flex-col justify-center gap-4 pb-14 pt-4 md:gap-5 [@media(max-height:760px)]:gap-3">
       <p data-hero-in className="font-body text-xs font-semibold uppercase tracking-[0.3em] text-white/75 md:text-sm">{eyebrow}</p>
-      <H data-hero-title className="font-display text-[clamp(54px,11.5vw,168px)] font-bold leading-[0.92] tracking-[-0.02em] text-white">
+      <H data-hero-title className="font-display text-[clamp(48px,min(11.5vw,19svh),168px)] font-bold leading-[0.92] tracking-[-0.02em] text-white">
         {big}
       </H>
       <p data-hero-in className="font-display text-[clamp(24px,3.2vw,44px)] italic leading-tight" style={{ color: GOLD }}>{line}</p>
-      <p data-hero-in className="max-w-[520px] font-body text-base leading-relaxed text-white/85 md:text-lg">{body}</p>
+      <p data-hero-in className="max-w-[520px] font-body text-base leading-relaxed text-white/85 md:text-lg [@media(max-height:700px)]:hidden">{body}</p>
       <div data-hero-in className="mt-1 flex flex-wrap gap-3">
         <Link to={primary.to} className="btn-primary-custom">{primary.label} <ArrowRight size={16} /></Link>
         {secondary && (
