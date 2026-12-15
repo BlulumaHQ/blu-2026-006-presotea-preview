@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, Leaf, Award, Coffee, Heart } from "lucide-react";
 import WaveDivider from "@/components/WaveDivider";
-import heroBg from "@/assets/hero-bg.jpg";
+import HomeHero from "@/components/HomeHero";
 import drinkFruitTea from "@/assets/drink-fruit-tea.jpg";
 import drinkMilkTea from "@/assets/drink-milk-tea.jpg";
 import drinkMatcha from "@/assets/drink-matcha.jpg";
@@ -66,49 +66,7 @@ const testimonials = [
 const Index = () => {
   return (
     <main>
-      {/* HERO */}
-      <section className="relative min-h-screen flex items-center overflow-hidden">
-        <div className="absolute inset-0">
-          <img src={heroBg} alt="Fresh bubble tea drinks" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-charcoal/70 via-charcoal/40 to-transparent" />
-        </div>
-        <div className="container mx-auto relative z-10 py-32">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={{ visible: { transition: { staggerChildren: 0.15 } } }}
-            className="max-w-2xl"
-          >
-            <motion.span variants={fadeUp} custom={0} className="section-label !text-primary-foreground/70 block mb-4">
-              Presotea 鮮茶道
-            </motion.span>
-            <motion.h1
-              variants={fadeUp}
-              custom={1}
-              className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight text-primary-foreground font-display"
-            >
-              Fresh Tea,{" "}
-              <span className="section-title-script text-5xl md:text-6xl lg:text-7xl">Fresh Made!</span>
-            </motion.h1>
-            <motion.p
-              variants={fadeUp}
-              custom={2}
-              className="mt-6 text-lg text-primary-foreground/80 max-w-lg leading-relaxed"
-            >
-              Experience the natural flavor of tea brewed to order using our innovative espresso-type extraction technology.
-            </motion.p>
-            <motion.div variants={fadeUp} custom={3} className="mt-8 flex flex-wrap gap-4">
-              <Link to="/menu" className="btn-primary-custom">
-                View Our Menu <ArrowRight size={16} />
-              </Link>
-              <Link to="/locations" className="btn-outline-custom !border-primary-foreground/50 !text-primary-foreground hover:!bg-primary-foreground/10">
-                Find a Store <ArrowRight size={16} />
-              </Link>
-            </motion.div>
-          </motion.div>
-        </div>
-        
-      </section>
+      <HomeHero />
 
       {/* PHILOSOPHY */}
       <section className="bg-cream py-20 md:py-28 relative">
